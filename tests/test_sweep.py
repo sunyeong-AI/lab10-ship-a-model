@@ -1,9 +1,12 @@
 """Check the predeclared practical tie and model simplicity rules."""
 
+import csv
+from collections import Counter
 from dataclasses import asdict
 
 from stationwatch.config import Config
-from stationwatch.sweep import select_candidate
+from stationwatch.sweep import run_sweep, select_candidate
+from stationwatch.tracking import read_runs
 
 
 def _candidate(f1, **settings):
@@ -30,3 +33,29 @@ def test_tied_forests_prefer_fewer_trees():
     selected, tied = select_candidate([larger, smaller, logistic])
     assert tied == [larger, smaller]
     assert selected == smaller
+
+
+def test_sweep_runs_all_experiments_without_existing_artifacts(tmp_path):
+    results = tmp_path / "results.csv"
+    runs_dir = tmp_path / "runs"
+    assert not results.exists() and not runs_dir.exists()
+
+    run_sweep(results, str(runs_dir))
+
+    records = read_runs(runs_dir)
+    with results.open(encoding="utf-8", newline="") as report:
+        rows = list(csv.DictReader(report))
+    assert Counter(run["phase"] for run in records) == {
+        "preliminary": 2,
+        "sweep": 7,
+        "seed_repeat": 2,
+    }
+    assert len({run["sweep_id"] for run in records}) == 1
+    assert len({run["run_id"] for run in records}) == 11
+    assert [row["run_id"] for row in rows] == [run["run_id"] for run in records]
+    first_baseline, first_logistic = records[:2]
+    assert first_baseline["settings"]["model_type"] == "most_frequent"
+    assert first_logistic["settings"]["model_type"] == "logistic"
+    assert first_logistic["settings"]["logistic_c"] == 1.0
+    assert first_baseline["validation_metrics"] == records[2]["validation_metrics"]
+    assert first_logistic["validation_metrics"] == records[4]["validation_metrics"]

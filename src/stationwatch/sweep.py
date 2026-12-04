@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from stationwatch.config import Config
 from stationwatch.data import split_station_hours, training_fingerprint
-from stationwatch.tracking import log_run, read_runs
+from stationwatch.tracking import log_run
 from stationwatch.train import evaluate_validation, fit_model
 
 LOGISTIC_C_VALUES = (0.1, 1.0, 10.0)
@@ -63,11 +63,6 @@ def run_sweep(results_path=Path("reports/results.csv"), runs_dir=Config.runs_dir
     train, validation, _ = split_station_hours(base)
     fingerprint = training_fingerprint(train)
     sweep_id = uuid4().hex
-    preliminary = [
-        run
-        for run in read_runs(runs_dir)
-        if run.get("phase", "preliminary") == "preliminary"
-    ]
 
     def run(config, phase, *, baseline=False):
         model = fit_model(train, config, baseline=baseline)
@@ -81,6 +76,10 @@ def run_sweep(results_path=Path("reports/results.csv"), runs_dir=Config.runs_dir
             sweep_id=sweep_id,
         )
 
+    preliminary = [
+        run(base, "preliminary", baseline=True),
+        run(base, "preliminary"),
+    ]
     baseline = run(base, "sweep", baseline=True)
     configs = [replace(base, logistic_c=value) for value in LOGISTIC_C_VALUES] + [
         replace(base, model_type="forest", forest_n_estimators=count)
