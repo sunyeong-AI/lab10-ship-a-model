@@ -1,0 +1,25 @@
+Stationwatch local app verification
+
+1. Actual startup output (MODEL_ROOT=registry, MODEL_VERSION=v0002)
+Stationwatch model v0002 is ready.
+* Running on local URL:  http://127.0.0.1:7860
+
+2. Successful prediction through the running Gradio app
+hour=17
+weekday=2
+temp_c=18.5
+rain_mm=0.0
+capacity=23
+bikes_now=3
+event_nearby=1
+minutes_since_restock=210
+Stockout probability (0-1): 0.84
+Stockout probability (%): 84.00%
+Restock warning: Restock warning
+
+3. Out-of-range input through the running Gradio app
+Used the same inputs as above except bikes_now=24 with capacity=23.
+Bikes currently available must be a whole number from 0 to 23.
+
+4. Actual startup error (MODEL_ROOT=registry, MODEL_VERSION=v9999)
+Cannot start Stationwatch: Model version 'v9999' not found. Available: v0001, v0002
