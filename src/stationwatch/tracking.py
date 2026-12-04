@@ -29,7 +29,15 @@ def code_version():
     return commit, bool(status.strip())
 
 
-def log_run(config: Config, fingerprint, metrics, *, baseline=False):
+def log_run(
+    config: Config,
+    fingerprint,
+    metrics,
+    *,
+    baseline=False,
+    phase="preliminary",
+    sweep_id=None,
+):
     """Append a completed validation run and return its record."""
     commit, dirty = code_version()
     settings = asdict(config)
@@ -38,6 +46,8 @@ def log_run(config: Config, fingerprint, metrics, *, baseline=False):
     record = {
         "run_id": uuid4().hex,
         "run_kind": "baseline" if baseline else "model",
+        "phase": phase,
+        "sweep_id": sweep_id,
         "settings": settings,
         "data_fingerprint": fingerprint,
         "git_commit": commit,

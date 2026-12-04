@@ -38,9 +38,14 @@ def positive_probability(model, features):
 
 
 def evaluate_validation(model, validation, config: Config):
+    """Score the model on the validation rows."""
+    return evaluate_model(model, validation, config)
+
+
+def evaluate_model(model, rows, config: Config):
     """Calculate binary metrics using the experiment's warning threshold."""
-    features = validation[FEATURES]
-    actual = validation[TARGET]
+    features = rows[FEATURES]
+    actual = rows[TARGET]
     if isinstance(model, DummyClassifier):
         predicted = model.predict(features)
     else:

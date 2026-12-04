@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "split_seed": 42,
+    "model_seed": 42,
+    "model_type": "forest",
+    "logistic_c": 1.0,
+    "forest_n_estimators": 50,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "versions_dir": "registry"
+  },
+  "data_fingerprint": "bbf1338d83ee40dd118a8ac4c4451d4d2332fc967d67d931f3e4baae9f5efb9c",
+  "selection": {
+    "metric": "positive-class validation F1",
+    "practical_tie_margin": 0.01,
+    "reason": "The three forests were within 0.01 F1 of the validation leader. The 50-tree forest uses the fewest trees among those candidates."
+  },
+  "validation_metrics": {
+    "accuracy": 0.8441666666666666,
+    "precision": 0.7169811320754716,
+    "recall": 0.6291390728476821,
+    "f1": 0.6701940035273368,
+    "tn": 823,
+    "fp": 75,
+    "fn": 112,
+    "tp": 190
+  },
+  "seed_stability": {
+    "runs": [
+      {
+        "model_seed": 42,
+        "phase": "sweep",
+        "sweep_id": "cfcbb047a5444e6dae098be7fd32af5d",
+        "run_id": "8928887c655a4348871affc00cd98188",
+        "validation_metrics": {
+          "accuracy": 0.8441666666666666,
+          "precision": 0.7169811320754716,
+          "recall": 0.6291390728476821,
+          "f1": 0.6701940035273368,
+          "tn": 823,
+          "fp": 75,
+          "fn": 112,
+          "tp": 190
+        }
+      },
+      {
+        "model_seed": 43,
+        "phase": "seed_repeat",
+        "sweep_id": "cfcbb047a5444e6dae098be7fd32af5d",
+        "run_id": "aed5f2ae47a14eb6afa8cde4a2b58611",
+        "validation_metrics": {
+          "accuracy": 0.8391666666666666,
+          "precision": 0.704119850187266,
+          "recall": 0.6225165562913907,
+          "f1": 0.6608084358523726,
+          "tn": 819,
+          "fp": 79,
+          "fn": 114,
+          "tp": 188
+        }
+      },
+      {
+        "model_seed": 44,
+        "phase": "seed_repeat",
+        "sweep_id": "cfcbb047a5444e6dae098be7fd32af5d",
+        "run_id": "fc833788dac0417b9a52038abf7a32f5",
+        "validation_metrics": {
+          "accuracy": 0.8466666666666667,
+          "precision": 0.7251908396946565,
+          "recall": 0.6291390728476821,
+          "f1": 0.6737588652482269,
+          "tn": 826,
+          "fp": 72,
+          "fn": 112,
+          "tp": 190
+        }
+      }
+    ],
+    "f1_mean": 0.6682537682093121,
+    "f1_min": 0.6608084358523726,
+    "f1_max": 0.6737588652482269
+  },
+  "test_metrics": {
+    "accuracy": 0.8475,
+    "precision": 0.7333333333333333,
+    "recall": 0.6192052980132451,
+    "f1": 0.6714542190305206,
+    "tn": 830,
+    "fp": 68,
+    "fn": 115,
+    "tp": 187
+  }
+}
