@@ -24,6 +24,8 @@ Since the model was trained and evaluated on synthetic data, its performance at 
 
 Model settings, the training data fingerprint, and library versions are recorded in `registry/v0002/metadata.json`. Experiment results are available in `reports/results.csv` and `reports/final.json`.
 
+The sweep reproduces all 11 validation runs without relying on previous local logs. Each execution replaces the results table while preserving the experiment history in the run log.
+
 To reproduce the formal experiments and verify the final results, run:
 
 ```sh
