@@ -1,0 +1,124 @@
+{
+  "data_fingerprint": "bbf1338d83ee40dd118a8ac4c4451d4d2332fc967d67d931f3e4baae9f5efb9c",
+  "data": {
+    "source": "Synthetic Lakeshore Bike Share station-hours",
+    "rows": 6000,
+    "train_rows": 3600,
+    "validation_rows": 1200,
+    "test_rows": 1200
+  },
+  "stage": "final",
+  "settings": {
+    "split_seed": 42,
+    "model_seed": 42,
+    "model_type": "forest",
+    "logistic_c": 1.0,
+    "forest_n_estimators": 50,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "versions_dir": "registry"
+  },
+  "metrics": {
+    "validation": {
+      "accuracy": 0.8441666666666666,
+      "precision": 0.7169811320754716,
+      "recall": 0.6291390728476821,
+      "f1": 0.6701940035273368,
+      "tn": 823,
+      "fp": 75,
+      "fn": 112,
+      "tp": 190
+    },
+    "validation_baseline": {
+      "accuracy": 0.7483333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 898,
+      "fp": 0,
+      "fn": 302,
+      "tp": 0
+    },
+    "test": {
+      "accuracy": 0.8475,
+      "precision": 0.7333333333333333,
+      "recall": 0.6192052980132451,
+      "f1": 0.6714542190305206,
+      "tn": 830,
+      "fp": 68,
+      "fn": 115,
+      "tp": 187
+    }
+  },
+  "selection": {
+    "metric": "positive-class validation F1",
+    "practical_tie_margin": 0.01,
+    "reason": "The three forests were within 0.01 F1 of the validation leader. The 50-tree forest uses the fewest trees among those candidates."
+  },
+  "seed_stability": {
+    "runs": [
+      {
+        "model_seed": 42,
+        "phase": "sweep",
+        "sweep_id": "cfcbb047a5444e6dae098be7fd32af5d",
+        "run_id": "8928887c655a4348871affc00cd98188",
+        "validation_metrics": {
+          "accuracy": 0.8441666666666666,
+          "precision": 0.7169811320754716,
+          "recall": 0.6291390728476821,
+          "f1": 0.6701940035273368,
+          "tn": 823,
+          "fp": 75,
+          "fn": 112,
+          "tp": 190
+        }
+      },
+      {
+        "model_seed": 43,
+        "phase": "seed_repeat",
+        "sweep_id": "cfcbb047a5444e6dae098be7fd32af5d",
+        "run_id": "aed5f2ae47a14eb6afa8cde4a2b58611",
+        "validation_metrics": {
+          "accuracy": 0.8391666666666666,
+          "precision": 0.704119850187266,
+          "recall": 0.6225165562913907,
+          "f1": 0.6608084358523726,
+          "tn": 819,
+          "fp": 79,
+          "fn": 114,
+          "tp": 188
+        }
+      },
+      {
+        "model_seed": 44,
+        "phase": "seed_repeat",
+        "sweep_id": "cfcbb047a5444e6dae098be7fd32af5d",
+        "run_id": "fc833788dac0417b9a52038abf7a32f5",
+        "validation_metrics": {
+          "accuracy": 0.8466666666666667,
+          "precision": 0.7251908396946565,
+          "recall": 0.6291390728476821,
+          "f1": 0.6737588652482269,
+          "tn": 826,
+          "fp": 72,
+          "fn": 112,
+          "tp": 190
+        }
+      }
+    ],
+    "f1_mean": 0.6682537682093121,
+    "f1_min": 0.6608084358523726,
+    "f1_max": 0.6737588652482269
+  },
+  "validation_run_id": "8928887c655a4348871affc00cd98188",
+  "version": "v0002",
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4",
+    "gradio": "6.33.0"
+  },
+  "model_sha256": "df718b3605ec250d66f5441b0956519641dddd99d42948dd2874cba0e17d36dd"
+}

@@ -1,0 +1,54 @@
+{
+  "data_fingerprint": "bbf1338d83ee40dd118a8ac4c4451d4d2332fc967d67d931f3e4baae9f5efb9c",
+  "data": {
+    "source": "Synthetic Lakeshore Bike Share station-hours",
+    "rows": 6000,
+    "train_rows": 3600,
+    "validation_rows": 1200,
+    "test_rows": 1200
+  },
+  "stage": "development",
+  "settings": {
+    "split_seed": 42,
+    "model_seed": 42,
+    "model_type": "logistic",
+    "logistic_c": 1.0,
+    "forest_n_estimators": 100,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "versions_dir": "registry"
+  },
+  "metrics": {
+    "validation": {
+      "accuracy": 0.8358333333333333,
+      "precision": 0.7042801556420234,
+      "recall": 0.5993377483443708,
+      "f1": 0.6475849731663685,
+      "tn": 822,
+      "fp": 76,
+      "fn": 121,
+      "tp": 181
+    },
+    "validation_baseline": {
+      "accuracy": 0.7483333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 898,
+      "fp": 0,
+      "fn": 302,
+      "tp": 0
+    }
+  },
+  "validation_run_id": "39a81c48414d414283b583772f2bc9aa",
+  "version": "v0001",
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4",
+    "gradio": "6.33.0"
+  },
+  "model_sha256": "e169df9096d85911318f3cb3992ae39b6d710fd97607d6d18589812cbc241989"
+}
