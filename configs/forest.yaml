@@ -1,0 +1,2 @@
+model_type: forest
+forest_n_estimators: 100
